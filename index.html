@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP Portfolio | Leona Misono</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", sans-serif; background: #f7f7f5; color: #1a1a1a; padding: 48px 24px; }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: .04em; margin-bottom: 8px; }
+  .sub { font-size: 13px; color: #888; margin-bottom: 48px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 960px; }
+  .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px #0000000d; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; display: block; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px #00000018; }
+  .card-body { padding: 20px; }
+  .card-tag { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: #4baf9a; text-transform: uppercase; margin-bottom: 6px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+  .card-desc { font-size: 13px; color: #666; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <h1>LP Portfolio</h1>
+  <p class="sub">Leona Misono</p>
+  <div class="grid">
+    <a class="card" href="./03-kuma/">
+      <div class="card-body">
+        <div class="card-tag">Medical / Beauty</div>
+        <div class="card-title">すず美容形成外科医院<br>クマ・目の下のたるみ取り LP</div>
+        <div class="card-desc">16スライド横スワイプ型LP。予約フォーム・休診日バリデーション実装。</div>
+      </div>
+    </a>
+    <a class="card" href="./02-tarumi/">
+      <div class="card-body">
+        <div class="card-tag">Medical / Beauty</div>
+        <div class="card-title">すず美容形成外科医院<br>たるみ取り LP</div>
+        <div class="card-desc">10スライド横スワイプ型LP。CTAバナー・予約フォーム実装。</div>
+      </div>
+    </a>
+    <a class="card" href="./answer-ginza/">
+      <div class="card-body">
+        <div class="card-tag">Medical / Clinic</div>
+        <div class="card-title">ANSWER CLINIC GINZA<br>オープニングキャンペーン LP</div>
+        <div class="card-desc">3スライド横スワイプ型LP。固定CTAボタン・予約リンク実装。</div>
+      </div>
+    </a>
+  </div>
+</body>
+</html>
