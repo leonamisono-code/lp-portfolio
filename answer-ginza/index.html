@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5RPQN38J');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>開院記念キャンペーン | ANSWER CLINIC GINZA</title>
+  <meta name="description" content="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN。ほうれい線への貴族手術(人工真皮)モニター価格149,000円。外科 最大50%OFF。無料カウンセリング受付中。">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #111;
+    }
+
+    /* ===== カルーセル：画面全体を占有 ===== */
+    .carousel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 64px; /* 固定CTAの高さ */
+      display: flex;
+      overflow-x: scroll;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+
+    /* ===== 各スライド：一画面ぴったり ===== */
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .slide img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+
+    /* ===== 固定CTA(金色のボタン) ===== */
+    .fixed-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px; z-index: 100;
+      background: #111; padding: 7px 12px;
+      display: flex; justify-content: center;
+    }
+    .fixed-cta a {
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; max-width: 560px; height: 100%;
+      border-radius: 6px; text-decoration: none; color: #1c1712;
+      background: linear-gradient(180deg, #f6e3c8 0%, #e3bb8c 55%, #cf9f6c 100%);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset, 0 2px 10px rgba(227,187,140,0.45);
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    }
+    .fixed-cta .en { font-size: 10px; letter-spacing: 0.18em; line-height: 1; opacity: 0.75; }
+    .fixed-cta .ja { font-size: 19px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.2; margin-top: 4px; }
+    .fixed-cta a::after {
+      content: ""; position: absolute; right: 20px; top: 50%;
+      width: 9px; height: 9px; border-top: 2px solid #1c1712; border-right: 2px solid #1c1712;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    /* 数秒おきに光が横切る */
+    .fixed-cta a::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%;
+      background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%);
+      animation: cta-shine 3.6s ease-in-out infinite;
+    }
+    @keyframes cta-shine { 0%, 60% { left: -40%; } 100% { left: 120%; } }
+    @media (prefers-reduced-motion: reduce) { .fixed-cta a::before { animation: none; display: none; } }
+    /* ===== 左右ボタン(PC・スマホ共通) ===== */
+    .carousel { scroll-behavior: smooth; }
+    .nav {
+      display: flex; align-items: center; justify-content: center;
+      position: fixed; top: calc(50% - 32px); transform: translateY(-50%);
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.45); color: #fff; font-size: 22px; line-height: 1;
+      cursor: pointer; z-index: 60; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav[disabled] { opacity: 0.25; cursor: default; }
+    /* 画像の実際の幅(高さ基準の2:3)から位置を出す: 余白があれば画像の外側、無ければ画面の端 */
+    .nav.prev { left: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
+    .nav.next { right: max(8px, calc(50% - min(100vw, (100vh - 64px) * 2 / 3) / 2 - 64px)); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav:hover { background: rgba(0,0,0,0.7); }
+    }
+    /* スマホ: 画像に重なるので小さく薄く */
+    @media (max-width: 600px) {
+      .nav { width: 34px; height: 34px; font-size: 18px; background: rgba(0,0,0,0.3); border-color: rgba(255,255,255,0.4); }
+      .nav.prev { left: 6px; }
+      .nav.next { right: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5RPQN38J" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="carousel" id="carousel">
+    <div class="slide">
+      <img src="assets/01_cover.png" alt="ANSWER CLINIC GINZA 2026.12.15 GRAND OPEN ほうれい線に、答えを。貴族手術(人工真皮)149,000円 外科 最大50%OFF">
+    </div>
+    <div class="slide">
+      <img src="assets/05_treatment_v2.png" alt="開院記念キャンペーン 貴族手術(人工真皮)149,000円 外科 最大50%OFF ザーフ33,000円 HIFU33,000円" loading="lazy">
+    </div>
+    <div class="slide">
+      <img src="assets/06_doctor_v2.png" alt="院長紹介 木之下 哲彦 外科的な知見で、ほうれい線に本質的な答えを。" loading="lazy">
+    </div>
+  </div>
+
+
+  <button class="nav prev" type="button" aria-label="前のページ">&#8249;</button>
+  <button class="nav next" type="button" aria-label="次のページ">&#8250;</button>
+
+  <div class="fixed-cta">
+    <a href="https://reservation.medical-force.com/c/22001f6560e44926a5db608697d08388?utm_source=Instagram&amp;utm_medium=social&amp;utm_term=link_in_bio" target="_blank" rel="noreferrer" aria-label="カウンセリング予約はこちら">
+      <span class="en">WEB RESERVATION</span>
+      <span class="ja">カウンセリング予約はこちら</span>
+    </a>
+  </div>
+
+
+  <script>
+    // 予約ボタンの計測パラメータ: 流入URLに utm_ が付いていればそれを引き継ぎ、無ければ既定値のまま
+    (function () {
+      var a = document.querySelector('.fixed-cta a');
+      if (!a) return;
+      var inc = new URLSearchParams(location.search), found = [];
+      inc.forEach(function (v, k) { if (k.indexOf('utm_') === 0) found.push([k, v]); });
+      if (!found.length) return;
+      var u = new URL(a.href);
+      ['utm_source', 'utm_medium', 'utm_term'].forEach(function (k) { u.searchParams.delete(k); });
+      found.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+      a.href = u.toString();
+    })();
+  </script>
+
+  <script>
+    // 左右ボタン・矢印キー・マウスホイールでページ送り
+    (function () {
+      var c = document.getElementById('carousel');
+      var prev = document.querySelector('.nav.prev'), next = document.querySelector('.nav.next');
+      var n = c.children.length, lock = false;
+      function idx() { return Math.round(c.scrollLeft / c.clientWidth); }
+      function go(i) { i = Math.max(0, Math.min(n - 1, i)); c.scrollTo({ left: i * c.clientWidth }); }
+      function sync() { var i = idx(); prev.disabled = i <= 0; next.disabled = i >= n - 1; }
+      prev.addEventListener('click', function () { go(idx() - 1); });
+      next.addEventListener('click', function () { go(idx() + 1); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') go(idx() + 1);
+        if (e.key === 'ArrowLeft') go(idx() - 1);
+      });
+      c.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; // 横スクロール(トラックパッド)はそのまま
+        e.preventDefault();
+        if (lock || Math.abs(e.deltaY) < 8) return;
+        lock = true; go(idx() + (e.deltaY > 0 ? 1 : -1));
+        setTimeout(function () { lock = false; }, 500);
+      }, { passive: false });
+      c.addEventListener('scroll', sync, { passive: true });
+      sync();
+    })();
+  </script>
+
+</body>
+</html>
